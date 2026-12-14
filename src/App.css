@@ -1,0 +1,356 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f1f5f9;
+  color: #1e293b;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.dashboard {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 50px 25px;
+}
+
+.dashboard h1 {
+  text-align: center;
+  font-size: 32px;
+  color: #1e3a8a;
+  margin-bottom: 12px;
+}
+
+.dashboard > p {
+  text-align: center;
+  color: #64748b;
+  margin-bottom: 40px;
+  font-size: 16px;
+}
+
+.attendance-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 25px;
+}
+
+.attendance-card {
+  background: #ffffff;
+  padding: 24px;
+  border-radius: 16px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.07);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.attendance-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.12);
+}
+
+.student-card-header {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.student-image {
+  width: 65px;
+  height: 65px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.student-heading h3 {
+  font-size: 19px;
+  margin-bottom: 6px;
+  color: #1e293b;
+}
+
+.student-heading p {
+  font-size: 13px;
+  color: #64748b;
+}
+
+.student-details {
+  border-top: 1px solid #e2e8f0;
+  border-bottom: 1px solid #e2e8f0;
+  padding: 18px 0;
+}
+
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 15px;
+  font-size: 14px;
+}
+
+.detail-row:last-child {
+  margin-bottom: 0;
+}
+
+.detail-row > span:first-child {
+  color: #64748b;
+}
+
+.status-badge {
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.status-badge.present {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.status-badge.absent {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.attendance-summary {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 20px 0;
+}
+
+.attendance-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.attendance-stat span {
+  font-size: 12px;
+  color: #64748b;
+}
+
+.attendance-stat strong {
+  font-size: 22px;
+  color: #1e3a8a;
+}
+
+.attendance-button {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  background: #2563eb;
+  color: white;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.attendance-button:hover {
+  background: #1d4ed8;
+}
+
+@media (max-width: 600px) {
+  .dashboard {
+    padding: 30px 15px;
+  }
+
+  .dashboard h1 {
+    font-size: 25px;
+  }
+
+  .attendance-container {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Dashboard Description */
+.dashboard-description {
+  color: #64748b;
+  margin-bottom: 15px;
+}
+
+/* Student Count */
+.student-count {
+  color: #2563eb;
+  font-size: 18px;
+  margin: 20px 0;
+}
+
+/* Add Student Section */
+.add-student-section {
+  background: #ffffff;
+  padding: 25px;
+  margin: 25px 0 35px;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+}
+
+.add-student-section h2 {
+  color: #1e293b;
+  margin-bottom: 20px;
+}
+
+/* Form Layout */
+.add-student-form {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-group label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #334155;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+  transition: 0.3s;
+}
+
+.form-group input:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+/* Add Student Button */
+.add-student-button {
+  grid-column: 1 / -1;
+  padding: 13px;
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.add-student-button:hover {
+  background: #1d4ed8;
+  transform: translateY(-2px);
+}
+
+/* Form Messages */
+.form-error {
+  grid-column: 1 / -1;
+  color: #dc2626;
+  font-size: 14px;
+}
+
+.form-success {
+  grid-column: 1 / -1;
+  color: #16a34a;
+  font-size: 14px;
+}
+
+/* Student Details Heading */
+.students-heading {
+  color: #1e293b;
+  margin-bottom: 20px;
+}
+
+/* Mobile Responsive */
+@media (max-width: 600px) {
+  .add-student-form {
+    grid-template-columns: 1fr;
+  }
+
+  .add-student-section {
+    padding: 18px;
+  }
+}
+
+/* Update Student Section */
+.update-section {
+  border: 2px solid #2563eb;
+  background: #f8fbff;
+}
+
+.update-section h2 {
+  color: #2563eb;
+}
+
+/* Update Student Button */
+.edit-student-button {
+  width: 100%;
+  margin-top: 12px;
+  padding: 11px;
+  background: #0f766e;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.edit-student-button:hover {
+  background: #115e59;
+  transform: translateY(-2px);
+}
+
+/* Cancel Button */
+.cancel-edit-button {
+  grid-column: 1 / -1;
+  padding: 12px;
+  background: #64748b;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.cancel-edit-button:hover {
+  background: #475569;
+}
+
+/* Delete Student Button */
+.delete-student-button {
+  width: 100%;
+  margin-top: 10px;
+  padding: 11px;
+  background: #dc2626;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.delete-student-button:hover {
+  background: #b91c1c;
+  transform: translateY(-2px);
+}
+
+.delete-student-button:active {
+  transform: scale(0.98);
+}
